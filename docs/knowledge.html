@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="郭鹏 Gary 的知识库，收录产品管理、界面设计与 AI 创作的实用方法。">
+  <title>知识库 · 郭鹏 Gary</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="image/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="knowledge.css">
+  <script src="knowledge-data.js" defer></script>
+  <script src="content.js" defer></script>
+  <script src="site-content.js" defer></script>
+  <script src="article-engagement.js" defer></script>
+  <script src="site-analytics.js" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="knowledge.js" defer></script>
+</head>
+<body class="knowledge-page">
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html#home" aria-label="郭鹏，首页"><i></i>GARY<span>.</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html#home">首页</a>
+        <a href="projects.html">产品经理</a>
+        <a href="projects.html?view=design">艺术设计</a>
+        <a href="articles.html">思考与摘抄</a>
+        <a href="knowledge.html" aria-current="page">知识库</a>
+      </nav>
+      <a class="header-contact" href="index.html#contact">联系我</a>
+    </div>
+  </header>
+  <main class="shell knowledge-main" id="main">
+    <header class="knowledge-intro">
+      <h1>知识库</h1>
+      <p>产品管理、界面设计与 AI 创作的实用笔记。</p>
+    </header>
+    <div class="knowledge-layout">
+      <aside class="knowledge-sidebar">
+        <details id="knowledge-directory" open>
+          <summary>知识库目录</summary>
+          <div class="knowledge-directory-body">
+            <label class="visually-hidden" for="knowledge-search">搜索文档</label>
+            <div class="knowledge-search">
+              <input id="knowledge-search" type="search" placeholder="搜索文档…" autocomplete="off">
+            </div>
+            <nav id="knowledge-tree" aria-label="知识库目录"></nav>
+            <p class="knowledge-empty" role="status" hidden>未找到匹配的文档</p>
+          </div>
+        </details>
+      </aside>
+      <article id="knowledge-document" class="knowledge-document" aria-labelledby="knowledge-title">
+        <noscript>请启用 JavaScript 以浏览知识库。</noscript>
+      </article>
+      <aside class="knowledge-outline" id="knowledge-outline" aria-labelledby="knowledge-outline-title">
+        <h2 id="knowledge-outline-title">本页目录</h2>
+        <ol></ol>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

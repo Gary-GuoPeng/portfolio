@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="郭鹏 Gary 的个人作品集，聚焦视觉设计、AI 设计与品牌设计。">
+  <title>郭鹏 Gary · 设计作品集</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="image/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hero-copy.css">
+  <script src="content.js" defer></script>
+  <script src="site-content.js" defer></script>
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="hero-character.js" defer></script>
+  <script src="hero-text-loop.js" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="image/index.js" defer></script>
+  <script src="video-gallery.js" defer></script>
+  <script src="grainient.js" defer></script>
+  <script src="article-engagement.js" defer></script>
+  <script src="site-analytics.js" defer></script>
+  <script src="articles.js" defer></script>
+  <script src="front-effects.js" defer></script>
+  <script src="logo-loop.js" defer></script>
+  <script src="target-cursor.js" defer></script>
+</head>
+<body class="has-line-sidebar">
+  <div class="page-background" id="page-background" aria-hidden="true"><canvas id="page-grainient"></canvas></div>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#home" aria-label="郭鹏，首页"><i></i>GARY<span>.</span></a>
+      <nav aria-label="主导航">
+        <a href="#home" aria-current="location">首页</a>
+        <a href="projects.html">产品经理</a>
+        <a href="projects.html?view=design">艺术设计</a>
+        <a href="articles.html">思考与摘抄</a>
+        <a href="knowledge.html">知识库</a>
+      </nav>
+      <a class="header-contact" href="#contact">联系我</a>
+    </div>
+  </header>
+  <nav class="line-sidebar" aria-label="首页模块">
+    <ol>
+      <li><a href="#home" aria-current="location"><span aria-hidden="true">01</span>首页</a></li>
+      <li><a href="#about"><span aria-hidden="true">02</span>个人经历</a></li>
+      <li><a href="#work"><span aria-hidden="true">03</span>产品经理</a></li>
+      <li><a href="#design-work"><span aria-hidden="true">04</span>艺术设计</a></li>
+      <li><a href="#skills"><span aria-hidden="true">05</span>个人优势</a></li>
+      <li><a href="#articles"><span aria-hidden="true">06</span>思考与摘抄</a></li>
+      <li><a href="#contact"><span aria-hidden="true">07</span>联系我</a></li>
+    </ol>
+  </nav>
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-slides has-photo" aria-hidden="true">
+        <video id="home-banner-video" class="is-current" src="video/site/gemini_generated_video_cbe38a8d.mp4" poster="image/hero-character-cbe38a8d/poster.jpg" muted loop playsinline preload="none"></video>
+        <canvas class="hero-character" width="800" height="450"></canvas>
+      </div>
+      <h1 id="hero-title" class="visually-hidden">郭鹏 Gary · 设计作品集</h1>
+      <div class="hero-banner-copy" data-default-art aria-hidden="true">
+        <img src="image/site/home-banner-lettering-v2.png" width="1673" height="940" alt="" fetchpriority="high">
+        <span class="banner-mobile-art banner-mobile-tag"></span>
+        <span class="banner-mobile-art banner-mobile-headline"></span>
+        <span class="banner-mobile-art banner-mobile-energy"></span>
+        <span class="banner-mobile-art banner-mobile-thought"></span>
+      </div>
+      <div class="hero-text-loop">
+        <span class="visually-hidden" data-loop-label>代替文字</span>
+        <span class="hero-text-loop-track" aria-hidden="true">
+          <span class="hero-text-loop-unit"><span data-loop-text>代替文字</span><span class="hero-text-loop-separator">✦</span></span>
+        </span>
+      </div>
+    </section>
+    <section class="logo-section shell" data-analytics-module="logos" aria-label="Logo 轮播">
+      <div class="logo-strip" tabindex="0" aria-label="设计方向图标轮播">
+        <div class="logo-track">
+          <ul class="logo-group" aria-label="设计方向图标">
+            <li><img src="svg/logos/ui-ux.svg" alt="UI / UX" width="192" height="66"></li>
+            <li><img src="svg/logos/ai-design.svg" alt="AI DESIGN" width="192" height="66"></li>
+            <li><img src="svg/logos/brand.svg" alt="BRAND" width="192" height="66"></li>
+            <li><img src="svg/logos/product.svg" alt="PRODUCT" width="192" height="66"></li>
+            <li><img src="svg/logos/data-visual.svg" alt="DATA VISUAL" width="192" height="66"></li>
+            <li><img src="svg/logos/motion.svg" alt="MOTION" width="192" height="66"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section shell" id="about" aria-labelledby="about-title">
+      <div class="section-heading">
+        <p class="eyebrow"><span></span> ABOUT</p>
+        <h2 id="about-title">个人经历</h2>
+      </div>
+      <div class="about-grid">
+        <figure class="profile chroma-card"><img id="portrait" alt="手持调色盘的彩色小狗 IP 形象" loading="lazy"></figure>
+        <div class="bio"><h3 id="bio-title">从业务逻辑到视觉表达</h3><div id="bio"></div><div class="inline-contact" id="about-contact"></div><div class="metrics" id="metrics"></div></div>
+      </div>
+      <ol class="history" id="history" role="list" aria-label="任职时间线"></ol>
+    </section>
+    <section id="work" class="work section" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-heading writing-heading">
+          <div>
+            <p class="eyebrow"><span></span> PRODUCT MANAGEMENT</p>
+            <h2 id="work-title">产品经理</h2>
+            <p class="section-description">企业数字化 · 业务系统 · 数据可视化</p>
+          </div>
+          <a class="button secondary" href="projects.html">查看全部项目</a>
+        </div>
+        <div class="project-grid" id="projects" data-fill="8" data-placeholder="项目待更新"></div>
+      </div>
+    </section>
+    <section id="design-work" class="design-work work section" aria-labelledby="design-title">
+      <div class="shell">
+        <div class="section-heading writing-heading">
+          <div>
+            <p class="eyebrow"><span></span> ART &amp; DESIGN</p>
+            <h2 id="design-title">艺术设计</h2>
+          </div>
+          <a class="button secondary" href="projects.html?view=design">查看全部艺术设计</a>
+        </div>
+        <div class="project-grid" id="design-projects" data-fill="8" data-placeholder="作品待更新"></div>
+      </div>
+    </section>
+    <section class="section shell video-section" id="videos" aria-labelledby="videos-title">
+      <div class="section-heading"><p class="eyebrow"><span></span> MOTION</p><h2 id="videos-title">视频作品</h2></div>
+      <div class="video-gallery" aria-label="视频作品手风琴"></div>
+    </section>
+    <section class="section shell" id="skills" aria-labelledby="skills-title">
+      <div class="section-heading"><p class="eyebrow"><span></span> CAPABILITIES</p><h2 id="skills-title">个人优势</h2></div>
+      <div class="skills-layout">
+        <div class="skills-grid" id="skill-cards"></div>
+        <figure class="skill-video-card chroma-card">
+          <video id="work-talk" aria-label="工作分享" controls playsinline preload="none" poster="image/posters/work-talk-luo-pengfei.jpg" src="http://file.guopeng.work/work_talk.mp4"></video>
+        </figure>
+      </div>
+    </section>
+    <section id="articles" class="writing section" aria-labelledby="articles-title">
+      <div class="shell">
+        <div class="section-heading writing-heading">
+          <div><p class="eyebrow"><span></span> THOUGHTS &amp; EXCERPTS</p><h2 id="articles-title">思考与摘抄</h2></div>
+          <a class="button secondary" href="articles.html">查看全部文章</a>
+        </div>
+        <div id="article-preview"></div>
+      </div>
+    </section>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div class="contact-layout">
+          <div class="contact-copy">
+            <p class="eyebrow"><span></span> CONTACT</p>
+            <h2 id="contact-title">咱们坐下来，<br><em>聊一聊</em></h2>
+            <div class="contact-actions" id="contact-actions"></div>
+            <ul class="contact-socials" aria-label="社交账号">
+              <li data-social="wechat"><img src="svg/social/wechat.svg" width="20" height="20" alt=""><span class="visually-hidden">微信 </span><span>Gary</span></li>
+              <li data-social="weibo"><img src="svg/social/sinaweibo.svg" width="20" height="20" alt=""><span class="visually-hidden">微博 </span><span>Gary</span></li>
+              <li data-social="douyin"><img src="svg/social/tiktok.svg" width="20" height="20" alt=""><span class="visually-hidden">抖音 </span><span>Gary</span></li>
+              <li data-social="xiaohongshu"><img src="svg/social/xiaohongshu.svg" width="20" height="20" alt=""><span class="visually-hidden">小红书 </span><span>Gary</span></li>
+            </ul>
+          </div>
+          <section class="contact-profile chroma-card" aria-labelledby="contact-profile-name">
+            <img id="contact-profile-portrait" class="contact-profile-portrait" alt="" loading="lazy">
+            <div class="contact-profile-body">
+              <h3 id="contact-profile-name"></h3>
+              <p id="contact-profile-roles" class="contact-profile-roles"></p>
+              <dl id="contact-profile-links" class="contact-profile-links"></dl>
+            </div>
+          </section>
+        </div>
+        <footer><span>© 郭鹏 Gary</span><a class="back-to-top" href="#home"><img src="svg/arrow-top.svg" alt="" width="16" height="16">返回顶部</a></footer>
+      </div>
+    </section>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="close" aria-label="关闭详情">×</button></form>
+    <div id="project-detail"></div>
+  </dialog>
+</body>
+</html>

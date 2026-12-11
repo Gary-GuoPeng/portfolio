@@ -1,0 +1,137 @@
+@font-face {
+  font-family: "Anybody Variable";
+  src: url("vendor/anybody/anybody-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+.redline {
+  --vortex-top: calc(var(--header) + var(--nav-offset) + 12px);
+  --vortex-height: max(460px, calc(100svh - var(--vortex-top)));
+  --vortex-gut: clamp(16px, 3vw, 42px);
+  --vortex-ease: cubic-bezier(.22, 1, .36, 1);
+  --vortex-bg: #0d0809;
+  --vortex-fg: #f5f3f2;
+  --vortex-accent: #ff5a3c;
+  --vortex-soft: color-mix(in srgb, var(--vortex-fg) 72%, transparent);
+  --vortex-line: color-mix(in srgb, var(--vortex-fg) 17%, transparent);
+  --vortex-glass: color-mix(in srgb, var(--vortex-bg) 84%, var(--vortex-fg));
+  position: relative;
+  color: var(--vortex-fg);
+  background: var(--vortex-bg);
+  font: 450 15px/1.45 "Anybody Variable", system-ui, sans-serif;
+  scroll-margin-top: 0;
+}
+.redline[data-theme="light"] { --vortex-bg: #f5f3f2; --vortex-fg: #151112; color-scheme: light; }
+.redline.is-ready { height: calc(var(--vortex-height) + var(--vortex-steps) * 46svh); }
+.redline.is-fallback .redline-pin { position: relative; top: 0; }
+.redline-pin { position: sticky; top: var(--vortex-top); height: var(--vortex-height); overflow: clip; isolation: isolate; }
+.redline-stage, .redline-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.redline-stage { cursor: grab; touch-action: pan-y; }
+.redline-stage.is-on-card { cursor: pointer; }
+.redline-stage.is-dragging { cursor: grabbing; }
+.redline-stage:focus-visible { outline-offset: -10px; }
+.redline-top {
+  position: absolute;
+  z-index: 2;
+  inset: clamp(14px, 3vh, 30px) var(--vortex-gut) auto;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+}
+.redline-top h2 { margin: 5px 0; font-size: clamp(25px, 3.1vw, 48px); font-weight: 780; font-stretch: 80%; line-height: 1; letter-spacing: -.02em; }
+.redline-kicker, .redline-tagline { color: var(--vortex-soft); font-size: .75rem; }
+.redline-kicker { color: var(--vortex-fg); letter-spacing: .12em; }
+.redline-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; pointer-events: auto; }
+.redline-controls button, .redline-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 13px;
+  color: var(--vortex-fg);
+  border: 1px solid var(--vortex-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--vortex-glass) 80%, transparent);
+  backdrop-filter: blur(14px);
+  font: inherit;
+  font-size: .81rem;
+  white-space: nowrap;
+}
+.redline-controls button:hover, .redline-close:hover { border-color: var(--vortex-accent); }
+.redline-caption {
+  position: absolute;
+  bottom: clamp(22px, 5vh, 54px);
+  left: var(--vortex-gut);
+  right: var(--vortex-gut);
+  pointer-events: none;
+  text-shadow: 0 2px 26px var(--vortex-bg);
+}
+.redline-counter { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.redline-counter-window { display: block; height: 1.35em; overflow: hidden; }
+[data-redline-counter] { display: grid; line-height: 1.35; transform: translateY(calc(var(--vortex-index, 0) * -1.35em)); transition: transform .5s var(--vortex-ease); }
+[data-redline-meta] { color: var(--vortex-soft); margin-top: 6px; font-size: .9rem; }
+.redline-hint { font-size: .75rem; margin-top: 7px; transition: opacity .35s; }
+.redline.has-travelled .redline-hint { opacity: 0; }
+.redline-title { font-size: clamp(42px, 7.1vw, 112px); font-weight: 780; font-stretch: 78%; line-height: 1; letter-spacing: -.02em; margin-top: clamp(10px, 2vh, 28px); }
+.redline-title::before { content: ""; display: inline-block; width: .21em; height: .21em; margin-right: .19em; border-radius: 50%; vertical-align: .19em; background: var(--vortex-accent); }
+@keyframes redline-in { from { opacity: 0; transform: translateY(.38em); } to { opacity: 1; transform: translateY(0); } }
+.redline-meter { position: absolute; top: 50%; right: max(12px, calc(var(--vortex-gut) - 11px)); translate: 0 -50%; display: flex; gap: 9px; }
+.redline-ticks { display: grid; }
+.redline-ticks button { position: relative; width: 22px; height: clamp(15px, 3.1vh, 30px); padding: 0; background: none; border: 0; }
+.redline-ticks button::before { content: ""; position: absolute; inset: 24% 4px 24% auto; width: 2px; border-radius: 8px; background: var(--vortex-fg); opacity: .29; }
+.redline-ticks button:hover::before, .redline-ticks [aria-current]::before { opacity: 1; background: var(--vortex-accent); }
+.redline-fill { width: 1px; position: relative; background: var(--vortex-line); }
+.redline-fill::after { content: ""; position: absolute; inset: 0; background: var(--vortex-fg); transform-origin: top; transform: scaleY(var(--vortex-progress, 0)); }
+.redline-follow { position: fixed; z-index: 4; pointer-events: none; padding: 6px 12px; border-radius: 999px; background: var(--vortex-fg); color: var(--vortex-bg); font-size: .78rem; white-space: nowrap; }
+.redline-fallback { position: absolute; inset: clamp(110px, 24%, 175px) 0 clamp(160px, 29%, 235px); display: flex; gap: 14px; padding-inline: var(--vortex-gut); overflow-x: auto; scroll-snap-type: x mandatory; align-items: stretch; }
+.redline-fallback button { flex: 0 0 min(72vw, 420px); padding: 0; border: 0; position: relative; background: var(--vortex-bg); scroll-snap-align: center; }
+.redline-fallback img { width: 100%; height: 100%; object-fit: cover; }
+.redline-fallback span { position: absolute; bottom: 0; left: 0; color: #fff; padding: 6px 12px; background: #0d0809d9; }
+.redline dialog { color: var(--vortex-fg); border: 1px solid var(--vortex-line); font: inherit; background: var(--vortex-bg); }
+.redline-close { position: absolute; right: var(--vortex-gut); top: 16px; min-width: 38px; padding: 0 8px; font: 1.5rem/1 system-ui, sans-serif; }
+.redline .redline-case { position: fixed; inset: var(--vortex-top) auto auto 0; margin: 0; height: min(var(--vortex-height), calc(100dvh - var(--vortex-top))); max-width: none; max-height: none; border: 0; background: transparent; padding: 64px var(--vortex-gut) 34px; overflow: auto; }
+.redline-case[open] { display: grid; grid-template-columns: minmax(0, 1fr) min(38%, 430px); gap: clamp(24px, 5vw, 80px); align-items: center; }
+.redline .redline-case::backdrop { background: transparent; backdrop-filter: none; }
+.redline-slot { width: 100%; aspect-ratio: 1.6; max-height: 66vh; align-self: center; }
+.redline-slot img { height: 100%; object-fit: contain; }
+.redline.is-ready:not(.is-reduced) .redline-slot img { visibility: hidden; }
+.redline-case-copy { padding: 18px 0; min-width: 0; text-shadow: 0 2px 24px var(--vortex-bg); }
+.redline-case-copy > * { animation: redline-in .65s var(--vortex-ease) both; }
+.redline-case-copy > :nth-child(2) { animation-delay: .08s; }
+.redline-case-copy > :nth-child(3) { animation-delay: .15s; }
+.redline-case-copy > :nth-child(4) { animation-delay: .22s; }
+.redline-case-copy > :nth-child(n + 5) { animation-delay: .29s; }
+.redline-case-copy h3 { font-size: clamp(37px, 5vw, 74px); line-height: .98; letter-spacing: -.02em; font-stretch: 78%; margin-block: 12px; }
+.redline-case-headline { font-size: 1.22rem; margin-bottom: 12px; }
+[data-case-line], [data-case-description], .redline-case-meta dt, .redline-stats dt { color: var(--vortex-soft); }
+.redline-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 12px; border-top: 1px solid var(--vortex-line); }
+.redline-stats div { display: grid; }
+.redline-stats dd { order: -1; margin: 0; font-size: clamp(22px, 3vw, 40px); font-variant-numeric: tabular-nums; }
+.redline-case-meta div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--vortex-line); padding-block: 8px; }
+.redline-case-meta dd { margin: 0; text-align: right; }
+.redline:has(.redline-case[open]) :is(.redline-top, .redline-caption, .redline-meter) { opacity: 0; }
+body:has(.redline-case[open]) .line-sidebar { visibility: hidden; }
+@media (max-width: 760px) {
+  .redline-top { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+  .redline-top h2 { font-size: clamp(20px, 6vw, 30px); }
+  .redline-kicker { font-size: .59rem; }
+  .redline-tagline { max-width: 23ch; font-size: .65rem; }
+  .redline-top .redline-controls button { min-height: 32px; padding-inline: 8px; font-size: .72rem; }
+  .redline-meter { inset: auto var(--vortex-gut) 15px; translate: none; }
+  .redline-ticks { display: none; }
+  .redline-fill { width: 100%; height: 1px; }
+  .redline-fill::after { transform: scaleX(var(--vortex-progress, 0)); transform-origin: left; }
+  .redline-caption { bottom: 31px; }
+  .redline-title { font-size: clamp(32px, 10vw, 64px); }
+  .redline-hint { display: none; }
+  .redline-case[open] { grid-template-columns: 1fr; grid-template-rows: auto 1fr; gap: 8px; align-items: start; }
+  .redline-case-copy { padding: 8px 0 20px; }
+  .redline-case-copy h3 { margin-block: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .redline *, .redline *::before, .redline *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}

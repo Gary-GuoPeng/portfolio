@@ -1,0 +1,107 @@
+#home > .visually-hidden { position: absolute; margin: 0; }
+.hero-banner-copy {
+  position: absolute;
+  inset: calc(var(--header) + var(--nav-offset) + 4px) 0 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-banner-copy > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  filter: drop-shadow(0 2px 7px #13080380);
+}
+.banner-mobile-art { display: none; }
+.hero-text-loop {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 max(14px, 3svh);
+  width: 100%;
+  min-height: 44px;
+  overflow: hidden;
+  border: 0;
+  padding: 2px 0;
+  background: transparent;
+  color: #f97316;
+  text-align: left;
+  font: 450 clamp(10.5px, 1.375vw, 17px) / 1.25 "Helvetica Neue", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  mask-image: linear-gradient(to right, transparent, #000 21%, #000 79%, transparent);
+}
+.hero-text-loop-track { display: flex; width: max-content; }
+.hero-text-loop-unit {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: .64em;
+  padding-inline-end: .64em;
+  white-space: nowrap;
+  -webkit-text-stroke: .9px currentColor;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 3px #170904b3);
+}
+.hero-text-loop:not([data-ready]) .hero-text-loop-track { width: 100%; justify-content: center; }
+.hero-text-loop[data-ready] .hero-text-loop-track {
+  animation: hero-text-roll var(--hero-loop-duration) linear infinite;
+  animation-play-state: paused;
+}
+.hero-text-loop[data-active] .hero-text-loop-track { animation-play-state: running; }
+@keyframes hero-text-roll { from { transform: translateX(calc(-1 * var(--hero-loop-distance))); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-text-loop[data-ready] .hero-text-loop-track { animation: none; }
+}
+.hero-text-loop-separator { font-size: .78em; }
+@media (max-width: 1100px) and (orientation: portrait) {
+  #home .hero-slides video { object-position: 70% center; }
+  #home .hero-slides.has-photo::after {
+    inset: 0;
+    width: auto;
+    background: linear-gradient(180deg, #100b148c, transparent 30%, transparent 60%, #100b1499);
+  }
+  .hero-banner-copy[data-default-art] { inset: 0; }
+  .hero-banner-copy[data-default-art] > img { display: none; }
+  .hero-banner-copy[data-default-art] .banner-mobile-art {
+    position: absolute;
+    display: block;
+    background-image: url("image/site/home-banner-lettering-v2.png");
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 2px 7px #13080380);
+  }
+  .banner-mobile-tag {
+    top: max(13%, calc(var(--header) + var(--nav-offset) + 18px));
+    left: 4.5%;
+    width: clamp(104px, 32vw, 168px);
+    aspect-ratio: 235 / 67;
+    background-size: 711.91% 1402.99%;
+    background-position: 1.95% 4.35%;
+  }
+  .banner-mobile-headline {
+    bottom: 11%;
+    left: 4.5%;
+    width: min(66vw, 42svh, 420px);
+    aspect-ratio: 488 / 367;
+    background-size: 342.83% 256.13%;
+    background-position: 6.24% 21.29%;
+  }
+  .banner-mobile-energy {
+    top: calc(max(13%, var(--header) + var(--nav-offset) + 18px) + clamp(104px, 32vw, 168px) * .285 + 8px);
+    left: 4.5%;
+    width: min(27vw, 145px);
+    aspect-ratio: 209 / 144;
+    background-size: 800.48% 652.78%;
+    background-position: 46.58% 3.52%;
+  }
+  .banner-mobile-thought {
+    top: max(13%, calc(var(--header) + var(--nav-offset) + 18px));
+    right: 4%;
+    width: min(28vw, 168px);
+    aspect-ratio: 245 / 241;
+    background-size: 682.86% 390.04%;
+    background-position: 88.73% 4.43%;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  #home { min-height: max(400px, 100svh); }
+}

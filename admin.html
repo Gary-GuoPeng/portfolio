@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容维护 · Gary 作品集</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="image/favicon.png">
+  <link rel="stylesheet" href="vendor/quill/quill.snow.css">
+  <link rel="stylesheet" href="admin.css?v=editor-height">
+  <script src="vendor/quill/quill.js" defer></script>
+  <link rel="stylesheet" href="media-preview.css?v=audio-player">
+  <script src="content.js?v=work-numbering" defer></script>
+  <script src="site-content.js?v=release-20261214" defer></script>
+  <script src="knowledge-data.js" defer></script>
+  <script src="admin-rich.js?v=editor-indent" defer></script>
+  <script src="admin.js?v=work-editor" defer></script>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-wrap header-inner">
+      <a class="wordmark" href="index.html">GARY<span>.</span></a>
+      <span class="admin-brand-label">作品集后台</span>
+      <a class="button" href="index.html" target="_blank" rel="noopener">预览前台</a>
+      <div id="dashboard-actions" class="header-actions" hidden>
+        <p id="admin-status" role="status">已载入当前内容</p>
+        <div class="actions">
+          <button type="button" id="reload">重新载入</button>
+          <button type="button" id="save" class="primary" disabled>全局保存</button>
+          <button type="button" id="logout">退出</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <section id="login-panel" class="login panel" hidden>
+      <h1>内容维护</h1>
+      <form id="login">
+        <label>后台口令<input name="password" type="password" required autocomplete="current-password"></label>
+        <button class="primary">登录</button>
+      </form>
+      <p id="login-status" role="status"></p>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="admin-layout">
+        <details id="admin-sidebar" open>
+          <summary>栏目 <span id="admin-current"></span></summary>
+          <nav id="admin-nav" aria-label="维护栏目">
+            <section class="admin-nav-group" aria-labelledby="admin-home-group">
+              <h2 id="admin-home-group">首页</h2>
+              <button type="button" data-tab="site">首屏与展示</button>
+              <button type="button" data-tab="modules">首页模块</button>
+              <button type="button" data-tab="about">个人经历</button>
+              <button type="button" data-tab="contact">联系我</button>
+              <button type="button" data-tab="videos">视频作品</button>
+              <button type="button" data-tab="skills">个人优势</button>
+            </section>
+            <section class="admin-nav-group" aria-labelledby="admin-projects-group">
+              <h2 id="admin-projects-group">产品经理</h2>
+              <button type="button" data-tab="content" data-kind="projects">项目管理</button>
+              <button type="button" data-tab="projectFilters">项目分类</button>
+              <button type="button" data-tab="projectTags">项目标签</button>
+            </section>
+            <section class="admin-nav-group" aria-labelledby="admin-design-group">
+              <h2 id="admin-design-group">艺术设计</h2>
+              <button type="button" data-tab="designHall">展廊标题</button>
+              <button type="button" data-tab="content" data-kind="works">作品管理</button>
+              <button type="button" data-tab="workCategories">作品分类</button>
+              <button type="button" data-tab="workFilters">作品标签</button>
+            </section>
+            <section class="admin-nav-group" aria-labelledby="admin-articles-group">
+              <h2 id="admin-articles-group">思考与摘抄</h2>
+              <button type="button" data-tab="content" data-kind="articles">文章管理</button>
+              <button type="button" data-tab="articleFilters">文章分类</button>
+              <button type="button" data-tab="articleDisplayTags">文章标签</button>
+            </section>
+            <section class="admin-nav-group" aria-labelledby="admin-knowledge-group">
+              <h2 id="admin-knowledge-group">知识库</h2>
+              <button type="button" data-tab="knowledge">目录与文档</button>
+            </section>
+            <section class="admin-nav-group" aria-labelledby="admin-shared-group">
+              <h2 id="admin-shared-group">全站设置</h2>
+              <button type="button" data-tab="navigation">主导航</button>
+              <button type="button" data-tab="homeStyles">首页标题与按钮</button>
+              <button type="button" data-tab="footer">页脚配置</button>
+              <button type="button" data-tab="media">媒体库</button>
+              <button type="button" data-tab="logos">Logo 轮播</button>
+              <button type="button" data-tab="stats">数据统计</button>
+            </section>
+          </nav>
+        </details>
+        <div class="admin-content">
+          <div id="editor"></div>
+          <div class="page-save-bar" id="page-save-bar" hidden>
+            <button type="button" id="save-page" class="primary" disabled>保存当前页</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <datalist id="image-options"></datalist>
+  </main>
+  <footer class="admin-wrap admin-footer">
+    <div class="footer-info">
+      <a data-footer-link="copyright" href="index.html#home">© 郭鹏 Gary</a>
+      <a data-footer-link="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2022012973号-1</a>
+    </div>
+  </footer>
+</body>
+</html>

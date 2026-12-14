@@ -1,0 +1,17 @@
+[Unit]
+Description=Gary Portfolio
+After=network.target
+
+[Service]
+Type=simple
+User=portfolio
+WorkingDirectory=/srv/portfolio
+# 将两个 PORTFOLIO 环境变量放在权限 0600 的服务器环境文件中。
+EnvironmentFile=/etc/portfolio.env
+ExecStart=/srv/portfolio/.venv/bin/gunicorn --bind 127.0.0.1:8765 --workers 1 --threads 8 --timeout 120 serve_wsgi:create_app()
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

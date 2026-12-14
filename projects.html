@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="郭鹏 Gary 的产品管理和 UI 设计作品。">
+  <title>产品经理 · 郭鹏 Gary</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="image/favicon.png">
+  <link rel="stylesheet" href="styles.css?v=reading-proportion">
+  <script src="content.js?v=work-numbering" defer></script>
+  <link rel="stylesheet" href="media-preview.css?v=audio-player">
+  <script src="site-content.js?v=release-20261214" defer></script>
+  <script src="detail-image-gallery.js?v=3" defer></script>
+  <script src="grainient.js?v=preview-performance" defer></script>
+  <script src="design-hall.js?v=original-gallery-cover" defer></script>
+  <script src="article-engagement.js?v=detail-metadata" defer></script>
+  <script src="site-analytics.js?v=preview-performance" defer></script>
+  <script src="projects.js?v=preview-performance" defer></script>
+  <script src="warp-text.js" defer></script>
+  <script src="hero-carousel.js?v=filter-only" defer></script>
+  <script src="navigation.js" defer></script>
+  <script src="front-effects.js?v=preview-recovery" defer></script>
+  <script src="target-cursor.js" defer></script>
+  <link rel="stylesheet" href="phone-layout.css?v=reading-proportion">
+  <script src="phone-layout.js?v=profile-cards"></script>
+</head>
+<body>
+  <div class="page-background" id="page-background" aria-hidden="true"><canvas id="page-grainient"></canvas></div>
+  <a class="skip" href="#main">跳到内容</a>
+  <header class="header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html#home" aria-label="郭鹏，首页"><i></i>GARY<span>.</span></a>
+      <nav aria-label="主导航">
+        <a href="index.html#home">首页</a>
+        <a href="projects.html" aria-current="page">产品经理</a>
+        <a href="projects.html?view=design">艺术设计</a>
+        <a href="articles.html">思考与摘抄</a>
+        <a href="knowledge.html">知识库</a>
+      </nav>
+      <a class="header-contact" href="index.html#contact">联系我</a>
+    </div>
+  </header>
+  <main class="shell section writing-index" id="main">
+    <p class="content-loading" id="content-loading" role="status">正在载入内容。如果内容没有显示，<a href="">请重新加载页面</a>。</p>
+    <div id="project-archive">
+      <section class="hero" id="project-banner" aria-labelledby="hero-title" hidden>
+        <div class="hero-slides" aria-hidden="true"></div>
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow"><span></span><span class="eyebrow-text">PRODUCT MANAGEMENT · 产品经理</span></p>
+            <h1 id="hero-title"><span>PM / UI</span> <em>项目精选</em><canvas class="warp-canvas" aria-hidden="true"></canvas></h1>
+            <div class="hero-actions">
+              <a class="button primary" href="#design-list">浏览项目</a>
+            </div>
+          </div>
+          <div class="hero-carousel" role="region" aria-roledescription="轮播" aria-label="项目首屏作品" hidden>
+            <div class="hero-carousel-thumbs" role="group" aria-label="选择首屏图片或视频，可左右拖动或使用方向键"></div>
+            <button class="hero-carousel-playback" type="button" aria-label="暂停轮播">
+              <img src="svg/pause.svg" width="18" height="18" alt="">
+            </button>
+            <span class="visually-hidden" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section class="hall-banner" id="gallery" aria-labelledby="hall-title" hidden>
+        <div class="hall-scene">
+          <canvas class="hall-canvas" tabindex="0" aria-label="弧形作品展廊，可用方向键漫游、回车查看作品、Escape 返回"></canvas>
+          <div class="hall-exhibits" aria-hidden="true"></div>
+        </div>
+        <div class="hall-controls">
+          <button type="button" data-hall-step="-1" aria-label="上一处">←</button>
+          <button type="button" data-hall-step="1" aria-label="下一处">→</button>
+        </div>
+        <div class="shell hall-caption">
+          <div class="hall-title-group">
+            <p class="hall-kicker"><span aria-hidden="true"></span><span>GARY GUO · DESIGN PORTFOLIO</span></p>
+            <h1 id="hall-title">DESIGN<br class="hall-mobile-break"> GALLERY</h1>
+            <button type="button" class="hall-list-link" aria-controls="design-list" aria-expanded="false">浏览作品列表 <span aria-hidden="true">↘</span></button>
+          </div>
+          <div class="hall-guide">
+            <p class="hall-hint" aria-live="polite">滚动或拖动漫游 · 点击展品查看</p>
+            <a class="hall-open" hidden>打开作品详情 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+      <section class="project-list" id="design-list" aria-label="项目列表">
+        <div class="project-toolbar">
+          <button type="button" class="project-filter-toggle" aria-label="展开筛选" aria-expanded="false" aria-controls="project-filters" hidden>
+            <img src="svg/filter.svg" width="22" height="22" alt="">
+          </button>
+          <div class="project-filters" id="project-filters" role="group" aria-label="按方向筛选作品">
+            <button type="button" data-track="all" aria-pressed="true">全部</button>
+            <button type="button" data-track="PM" aria-pressed="false">PM 产品管理</button>
+            <button type="button" data-track="UI" aria-pressed="false">UI 界面设计</button>
+          </div>
+          <p id="project-count" role="status"></p>
+        </div>
+        <div class="project-grid" id="projects"></div>
+      </section>
+    </div>
+    <article id="project-reading" class="reading" hidden></article>
+  </main>
+  <footer class="site-footer shell">
+    <div class="footer-info">
+      <a data-footer-link="copyright" href="index.html#home">© 郭鹏 Gary</a>
+      <a data-footer-link="icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">蜀ICP备2022012973号-1</a>
+    </div>
+    <a class="back-to-top" data-footer-link="top" href="#"><img src="svg/arrow-top.svg" alt="" width="16" height="16"><span data-footer-label>返回顶部</span></a>
+  </footer>
+</body>
+</html>

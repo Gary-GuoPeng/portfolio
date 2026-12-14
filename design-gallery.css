@@ -1,0 +1,133 @@
+.design-work.section { padding-block: clamp(44px, 7vh, 86px); }
+.design-work > .section-heading { margin-bottom: clamp(14px, 3vh, 34px); }
+.design-gallery { position: relative; isolation: isolate; overflow: hidden; }
+.design-gallery-arrows { display: flex; gap: 8px; }
+.design-gallery button, .design-gallery-close {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: #ffffff0f;
+  color: var(--ink);
+  font-size: .875rem;
+}
+.design-gallery button:hover { color: var(--accent-text); border-color: var(--accent); }
+.design-gallery-detail-category {
+  color: var(--accent-text);
+  font: .8rem/1.5 ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+.design-gallery-stage { position: relative; height: clamp(260px, 52svh, 590px); touch-action: pan-y; }
+.design-gallery-stage.is-dragging { cursor: grabbing; user-select: none; }
+.design-gallery-stage:focus-visible { outline-offset: -4px; }
+.design-gallery-stage canvas, .design-gallery-cards { position: absolute; inset: 0; width: 100%; height: 100%; }
+.design-gallery-stage canvas { pointer-events: none; visibility: hidden; }
+.design-gallery-stage.is-rendered canvas { visibility: visible; }
+.design-gallery-card { position: absolute; display: block; min-width: 0; color: var(--ink); }
+.design-gallery-card-label {
+  display: block;
+  position: absolute;
+  inset: auto 0 calc(100% + 5px);
+  padding-inline: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #ffffffb3;
+  font: .75rem/1.45 ui-monospace, "PingFang SC", monospace;
+}
+.design-gallery-card:is(:hover, :focus-visible) .design-gallery-card-label { color: var(--accent-text); }
+.design-gallery-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #231716;
+}
+.design-gallery-stage.is-rendered .design-gallery-card:not(.has-dom-cover) .design-gallery-card-art { opacity: 0; }
+.design-gallery-bottom {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 12px 20px;
+  padding-block: 4px 12px;
+}
+.design-gallery-title {
+  min-height: 1.15em;
+  align-self: center;
+  color: var(--ink);
+  font: 500 clamp(20px, 3.45vw, 53px)/1.15 ui-monospace, "PingFang SC", monospace;
+  letter-spacing: -.06em;
+  overflow-wrap: anywhere;
+}
+.design-gallery-next { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.design-gallery-next span {
+  display: block;
+  color: var(--accent-text);
+  font: 2rem/1 ui-monospace, monospace;
+  animation: design-gallery-spin 9s linear infinite;
+  animation-play-state: paused;
+}
+.design-gallery.is-visible .design-gallery-next span { animation-play-state: running; }
+@keyframes design-gallery-spin { to { transform: rotate(360deg); } }
+.design-gallery-track { position: relative; grid-column: 1; display: block; width: min(210px, 100%); height: 1px; background: var(--line); }
+.design-gallery-track::after {
+  content: "";
+  position: absolute;
+  left: var(--gallery-progress, 0%);
+  height: 7px;
+  width: 2px;
+  translate: 0 -3px;
+  background: var(--accent-text);
+  transition: left .6s var(--motion-out);
+}
+.design-gallery-arrows { grid-column: 3; grid-row: 1 / 3; align-self: center; }
+.design-gallery-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.design-gallery-detail {
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: clamp(52px, 5vw, 72px) clamp(18px, 4vw, 54px) clamp(18px, 4vw, 54px);
+  border: 0;
+  background: #171011;
+  color: var(--ink);
+  overflow: auto;
+}
+.design-gallery-detail[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 56px);
+  width: 100%;
+  animation: design-gallery-open .55s cubic-bezier(.77, 0, .18, 1) both;
+}
+@keyframes design-gallery-open { from { clip-path: inset(50% 0 50%); } to { clip-path: inset(0); } }
+.design-gallery-detail::backdrop { background: #090708d9; backdrop-filter: blur(10px); }
+body:has(.design-gallery-detail[open]) { overflow: hidden; }
+.design-gallery-close { position: absolute; top: 10px; right: 14px; }
+.design-gallery-detail-cover { aspect-ratio: 4/5; position: relative; overflow: hidden; width: min(100%, 61svh); justify-self: end; }
+.design-gallery-detail-cover img { width: 100%; height: 100%; object-fit: cover; }
+.design-gallery-detail-cover .design-gallery-reveal { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(7, 1fr); pointer-events: none; }
+.design-gallery-reveal i { background: #171011; animation: design-gallery-reveal .16s steps(2, end) var(--reveal-delay) both; }
+@keyframes design-gallery-reveal { to { opacity: 0; } }
+.design-gallery-detail-copy h3 { margin-block: 8px 16px; font-size: clamp(23px, 3.4vw, 54px); line-height: 1.1; }
+.design-gallery-detail-summary { margin-bottom: 22px; color: var(--muted); }
+@media (max-width: 760px) {
+  .design-gallery-stage { height: clamp(255px, 72vw, 365px); }
+  .design-gallery-bottom { padding-bottom: 14px; }
+  .design-gallery-title { grid-column: 1 / -1; }
+  .design-gallery-next, .design-gallery-arrows, .design-gallery-track { grid-row: 2; }
+  .design-gallery-track { align-self: center; }
+  .design-gallery-card-label { font-size: .68rem; }
+  .design-gallery-detail[open] { grid-template-columns: minmax(0, 1fr); align-content: start; }
+  .design-gallery-detail-cover { aspect-ratio: 4/3; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .design-gallery-next span, .design-gallery-detail[open] { animation: none; }
+  .design-gallery-reveal { display: none !important; }
+  .design-gallery-track::after { transition: none; }
+}

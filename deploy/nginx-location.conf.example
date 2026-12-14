@@ -1,0 +1,21 @@
+# 放入已配置证书的 HTTPS server 块，并按需调整回环端口。
+location / {
+    client_max_body_size 100m;
+    proxy_pass http://127.0.0.1:8765;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_read_timeout 120s;
+}
+
+# 原有远程媒体只通过这个固定源站读取，支持播放器的 Range 请求。
+location ^~ /portfolio-media/ {
+    limit_except GET { deny all; }
+    proxy_pass http://file.guopeng.work/;
+    proxy_set_header Host file.guopeng.work;
+    proxy_set_header Cookie "";
+    proxy_set_header Authorization "";
+    proxy_hide_header Set-Cookie;
+    proxy_buffering off;
+    proxy_read_timeout 120s;
+}
